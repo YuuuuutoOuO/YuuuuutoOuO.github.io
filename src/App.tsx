@@ -59,7 +59,7 @@ export const App: React.FC = () => {
               onResetVimOverrides={() => setHeroOverrides({})}
             />
             <Publications />
-            <SherryShowcase onOpenKvCacheLab={() => setKvCacheOpen(true)} />
+            <SherryShowcase />
             <Projects />
             <Experience />
             <Credentials />

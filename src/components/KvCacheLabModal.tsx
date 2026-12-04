@@ -39,7 +39,7 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
 
   const metrics = useMemo(() => {
     const totalTokens = zone1Tokens + dynamicTokens;
-    // In aligned mode (Zone 1 static prefix + Zone 2 dynamic suffix), Turn >= 2 hits 100% of Zone 1.
+    // In aligned mode (static prefix + dynamic suffix), Turn >= 2 hits 100% of the static prefix.
     // In unaligned mode (timestamp injected at token 0), the very first token diverges -> 0% prefix cache hit!
     const cachedTokens = strategy === 'aligned' && turn >= 2 ? zone1Tokens : 0;
     const prefillTokens = totalTokens - cachedTokens;
@@ -122,7 +122,7 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
                 {isZh ? 'LLM KV Cache 前綴對齊視覺化實驗室' : 'LLM KV Cache Prefix Alignment Lab'}
               </h3>
               <p className="text-[11px] font-mono text-slate-500">
-                Sherry Zone 1 / Zone 2 Architecture · Prefix Caching · TTFT Telemetry
+                Prefix Caching Concept · Static vs. Dynamic Prompting · TTFT Telemetry
               </p>
             </div>
           </div>
@@ -151,7 +151,7 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold inline-flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                  {isZh ? 'Sherry Zone 1 / Zone 2 前綴對齊' : 'Sherry Zone 1 / Zone 2 Aligned'}
+                  {isZh ? '靜態前綴對齊（Prefix-Aligned）' : 'Prefix-Aligned Prompting'}
                 </span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
                   Prefix Hit
@@ -159,8 +159,8 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
               </div>
               <p className="text-[11px] text-slate-600 mt-1">
                 {isZh
-                  ? '[靜態人設 + 精簡工具索引] 固定置頂，時間與動態記憶移至尾端 → Pass-2 直接命中快取。'
-                  : '[Static Persona + Compact Tool Index] pinned at prefix; dynamic context at tail → Pass-2 hits cache.'}
+                  ? '[靜態系統提示] 固定置頂、動態上下文移至尾端 → 後續輪次可直接命中前綴快取。'
+                  : '[Static System Prefix] pinned at front; dynamic context at tail → subsequent turns hit prefix cache.'}
               </p>
             </button>
 
@@ -196,7 +196,7 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <label className="font-semibold text-slate-700">
-                    {isZh ? 'Zone 1 靜態前綴大小' : 'Zone 1 Static Prefix'}
+                    {isZh ? '靜態前綴大小' : 'Static Prefix Size'}
                   </label>
                   <span className="font-mono text-academic-900 font-semibold">
                     {zone1Tokens.toLocaleString()} tokens
@@ -346,7 +346,7 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
                         blk.zone === 'timestamp'
                           ? 'Dynamic Timestamp at Token 0 (Breaks Prefix Cache)'
                           : blk.hit
-                            ? 'Zone 1 Static Prefix — KV Cache Hit'
+                            ? 'Static Prefix — KV Cache Hit'
                             : 'Requires GPU Prefill'
                       }
                     />
@@ -383,11 +383,11 @@ export const KvCacheLabModal: React.FC<KvCacheLabModalProps> = ({ open, onClose 
               <p className="text-[11px] text-slate-500 leading-relaxed">
                 {turn === 1
                   ? isZh
-                    ? '❄️ Turn #1 為冷啟動（Cold Start），所有前綴尚待寫入 VRAM KV Cache；點擊「模擬下一輪請求 (Turn +1)」即可看到 Zone 1 / Zone 2 前綴命中的延遲驟降效果！'
-                    : '❄️ Turn #1 is a Cold Start warming up the KV Cache. Click "Simulate Next Turn" to see Zone 1 prefix hits slash TTFT!'
+                    ? '❄️ Turn #1 為冷啟動（Cold Start），所有前綴尚待寫入 VRAM KV Cache；點擊「模擬下一輪請求 (Turn +1)」即可看到靜態前綴命中的延遲驟降效果！'
+                    : '❄️ Turn #1 is a Cold Start warming up the KV Cache. Click "Simulate Next Turn" to see static prefix hits slash TTFT!'
                   : isZh
-                    ? '⚡ 透過將靜態系統人設與 Compact Tool Index 鎖定在 Zone 1，vLLM / RadixAttention 可在 Pass-2 直接跳過大量重複的 Prefill 計算，顯著降低回應延遲。'
-                    : '⚡ By pinning static persona & compact tool index in Zone 1, vLLM / RadixAttention skips redundant prefill computation on Pass-2, noticeably lowering latency.'}
+                    ? '⚡ 將不變的系統提示固定於前綴、動態內容置於尾端，現代推論引擎可在後續輪次直接重用 KV Cache，顯著降低重複 Prefill 計算與首字延遲。'
+                    : '⚡ By pinning invariant system instructions at the prefix and placing dynamic context at the tail, modern inference engines reuse KV Cache across turns and cut TTFT.'}
               </p>
             </div>
           </div>

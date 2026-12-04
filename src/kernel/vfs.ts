@@ -256,7 +256,7 @@ export function buildVfs(lang: Language, bootTimeMs: number): VfsNode {
 
   const sherryOverviewContent = [
     `# ${pick(SHERRY_META.name)}`,
-    `Public Release: ${SHERRY_META.publicRelease} | Internal Audit: ${SHERRY_META.devMilestone} | ${SHERRY_META.period}`,
+    `Public Release: ${SHERRY_META.publicRelease} | Latest Milestone: ${SHERRY_META.latestVersion} | ${SHERRY_META.period}`,
     `Role: ${pick(SHERRY_META.role)}`,
     '',
     pick(SHERRY_META.summary),
@@ -266,16 +266,16 @@ export function buildVfs(lang: Language, bootTimeMs: number): VfsNode {
     'Key Outcomes:',
     ...SHERRY_OVERVIEW_OUTCOMES.map((o) => `  * ${pick(o)}`),
     '',
-    'Core Capabilities (v1.10.0):',
+    `Core Capabilities (${SHERRY_META.latestVersion}):`,
     ...SHERRY_CORE_CAPABILITIES.map((c) => `  - ${pick(c.title)}: ${pick(c.summary)}`),
     '',
-    `Tech Stack: ${SHERRY_META.techStack.join(', ')}`,
+    `Capabilities: ${SHERRY_META.capabilityTags.join(', ')}`,
     `Repo: ${SHERRY_META.repoUrl}`,
   ].join('\n');
 
   const sherrySecurityContent = [
     '# Sherry 3-Layer Security Audit (DAST + SCA/Secrets + SAST)',
-    `Scope: Web UI (${SHERRY_META.publicRelease}) & Codebase Hardening (${SHERRY_META.devMilestone})`,
+    `Scope: Web Console & Codebase Hardening (${SHERRY_META.latestVersion})`,
     '',
     'Tools:',
     ...SHERRY_SECURITY_TOOLS.map(

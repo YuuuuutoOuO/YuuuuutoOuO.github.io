@@ -13,8 +13,8 @@ export const MASCOT_META = {
 
 export const MASCOT_TRIVIA: LocalizedText[] = [
   {
-    zh: '小知識：Sherry 透過 Zone 1 / Zone 2 前綴對齊設計，讓 Pass-2 直接重用靜態前綴的 KV Cache，大幅減少重複 Prefill！',
-    en: 'Fun fact: Sherry aligns Zone 1 / Zone 2 prefixes so Pass-2 reuses static prefix KV Cache and avoids redundant prefill!',
+    zh: '小知識：Sherry v1.11.0 已擴展至 17 項核心服務與 12 大熱插拔擴充模組，並搭配 240+ 端點的專屬 Web 管理控制台！',
+    en: 'Fun fact: Sherry v1.11.0 spans 17 core services and 12 hot-pluggable expansion modules backed by a 240+ endpoint Web Console!',
   },
   {
     zh: '小知識：DLC-Stego 結合空間域 SRM 殘差與頻率域 Haar 小波，能從僅佔 0.6% 面積的局部區域揪出 2-bit LSB 隱寫酬載！',

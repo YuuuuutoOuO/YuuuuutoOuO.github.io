@@ -110,7 +110,7 @@ export const LabDock: React.FC<LabDockProps> = ({
                 {isZh ? 'KV Cache 視覺化' : 'KV Cache Lab'}
               </div>
               <div className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                Zone 1/2 · TTFT
+                Prefix Cache · TTFT
               </div>
             </div>
           </button>

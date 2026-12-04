@@ -1,20 +1,19 @@
 import React, { useState } from 'react';
 import {
   CheckCircle2,
-  Cpu,
   ExternalLink,
-  FlaskConical,
   Github,
   Info,
   Layers,
+  Lock,
   ShieldCheck,
   Sparkles,
   X,
   ZoomIn,
 } from 'lucide-react';
 import {
-  SHERRY_ARCH_LAYERS,
   SHERRY_AUDIT_COMPARISON,
+  SHERRY_CAPABILITY_DOMAINS,
   SHERRY_CORE_CAPABILITIES,
   SHERRY_KPIS,
   SHERRY_META,
@@ -25,13 +24,9 @@ import {
 } from '../data/sherry';
 import { useLanguage } from '../context/LanguageContext';
 
-type ShowcaseTab = 'overview' | 'architecture' | 'security';
+type ShowcaseTab = 'overview' | 'ecosystem' | 'security';
 
-interface SherryShowcaseProps {
-  onOpenKvCacheLab: () => void;
-}
-
-export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab }) => {
+export const SherryShowcase: React.FC = () => {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('overview');
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -39,17 +34,17 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
   const tabs: { key: ShowcaseTab; label: { zh: string; en: string }; icon: React.ReactNode }[] = [
     {
       key: 'overview',
-      label: { zh: '系統總覽（v1.10.0）', en: 'Overview (v1.10.0)' },
+      label: { zh: `系統總覽（${SHERRY_META.latestVersion}）`, en: `Overview (${SHERRY_META.latestVersion})` },
       icon: <Sparkles className="w-3.5 h-3.5" />,
     },
     {
-      key: 'architecture',
-      label: { zh: '分層與核心架構', en: 'Architecture' },
+      key: 'ecosystem',
+      label: { zh: '核心能力與模組生態', en: 'Capabilities & Ecosystem' },
       icon: <Layers className="w-3.5 h-3.5" />,
     },
     {
       key: 'security',
-      label: { zh: '三層資安健檢（v1.11）', en: '3-Layer Security Audit (v1.11)' },
+      label: { zh: `三層資安健檢（${SHERRY_META.latestVersion}）`, en: `3-Layer Security Audit (${SHERRY_META.latestVersion})` },
       icon: <ShieldCheck className="w-3.5 h-3.5" />,
     },
   ];
@@ -62,13 +57,13 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">
               <Sparkles className="w-3 h-3" />
-              {lang === 'zh' ? '旗艦開源專案' : 'Flagship Engineering Project'}
+              {lang === 'zh' ? '旗艦研發專案' : 'Flagship Engineering Project'}
             </span>
             <span className="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-academic-50 text-academic-900 border border-academic-200/70">
               GitHub {SHERRY_META.publicRelease}
             </span>
             <span className="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/80">
-              Audit: {SHERRY_META.devMilestone}
+              Latest: {SHERRY_META.latestVersion}
             </span>
             <span className="font-mono text-xs text-slate-500">{SHERRY_META.period}</span>
           </div>
@@ -82,14 +77,6 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenKvCacheLab}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-academic-200 bg-academic-50 text-xs font-medium text-academic-900 hover:bg-academic-100 transition-colors"
-          >
-            <FlaskConical className="w-3.5 h-3.5" />
-            <span>{lang === 'zh' ? 'KV Cache 模擬實驗室' : 'KV Cache Lab'}</span>
-          </button>
           <a
             href={SHERRY_META.repoUrl}
             target="_blank"
@@ -105,7 +92,7 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
 
       {/* Main Showcase Card */}
       <div className="academic-card p-5 sm:p-6 space-y-6">
-        {/* Version Clarification Banner */}
+        {/* Version & Confidentiality Banner */}
         <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-stone-50 border border-stone-200/80 text-xs text-slate-600 leading-relaxed">
           <Info className="w-4 h-4 text-academic-700 shrink-0 mt-0.5" />
           <span>{t(SHERRY_META.versionNotice)}</span>
@@ -162,7 +149,7 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/70 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  {lang === 'zh' ? '關鍵工程成果' : 'Key Engineering Outcomes'}
+                  {lang === 'zh' ? '關鍵系統成果' : 'Key Platform Outcomes'}
                 </span>
                 <span className="text-xs text-slate-500">
                   {lang === 'zh' ? '負責角色：' : 'Role: '}
@@ -207,54 +194,45 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
           </div>
         )}
 
-        {/* Tab 2: Architecture */}
-        {activeTab === 'architecture' && (
+        {/* Tab 2: Capabilities & Ecosystem */}
+        {activeTab === 'ecosystem' && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {SHERRY_ARCH_LAYERS.map((item, idx) => (
+              {SHERRY_CAPABILITY_DOMAINS.map((domain) => (
                 <div
-                  key={item.layer}
-                  className="p-4 rounded-xl border border-stone-200/80 dark:border-slate-700/80 bg-stone-50 dark:bg-slate-800/60 space-y-2"
+                  key={domain.code}
+                  className="p-4 rounded-xl border border-stone-200/80 dark:border-slate-700/80 bg-stone-50 dark:bg-slate-800/60 space-y-2.5 flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-academic-900 dark:bg-sky-500/20 text-white dark:text-sky-300 dark:border dark:border-sky-400/30 font-mono text-[11px] font-semibold whitespace-nowrap shrink-0">
-                      {item.layer}
+                  <div className="space-y-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-academic-900 dark:bg-sky-500/20 text-white dark:text-sky-300 dark:border dark:border-sky-400/30 font-mono text-[11px] font-semibold whitespace-nowrap">
+                      {domain.code}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                      L{idx + 1}
-                    </span>
+                    <h3 className="text-sm font-semibold text-ink leading-snug">{t(domain.title)}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{t(domain.desc)}</p>
                   </div>
-                  <h3 className="text-sm font-semibold text-ink leading-snug">{t(item.title)}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{t(item.desc)}</p>
+                  <ul className="space-y-1 pt-2 border-t border-stone-200/70 dark:border-slate-700/70">
+                    {domain.highlights.map((hl, idx) => (
+                      <li key={idx} className="text-xs text-slate-700 leading-relaxed flex items-start gap-1.5">
+                        <span className="text-academic-700 font-bold">•</span>
+                        <span>{t(hl)}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
 
-            {/* Interactive KV Cache Callout */}
-            <div className="p-4 rounded-xl bg-academic-50 border border-academic-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            {/* IP & Technical Confidentiality Notice */}
+            <div className="p-4 rounded-xl bg-academic-50 border border-academic-200 flex items-start gap-3">
+              <Lock className="w-4 h-4 text-academic-900 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-academic-900">
-                  <Cpu className="w-4 h-4" />
-                  <span>
-                    {lang === 'zh'
-                      ? 'KV Cache Zone 1 / Zone 2 前綴對齊實作原理'
-                      : 'KV Cache Zone 1 / Zone 2 Prefix Alignment'}
-                  </span>
+                <div className="text-xs font-semibold text-academic-900">
+                  {t(SHERRY_META.ipNotice.title)}
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  {lang === 'zh'
-                    ? '將靜態人設與精簡工具索引鎖定於 Zone 1、動態上下文集中於 Zone 2，使 Pass-1 與 Pass-2 位元組 100% 對齊，直接命中 5,500+ tokens 快取並免除二次 Prefill。'
-                    : 'Locks static persona & compact tool index in Zone 1 and dynamic context in Zone 2 for 100% byte-aligned Pass-1/Pass-2 prefix caching (5,500+ tokens cached, zero second prefill).'}
+                  {t(SHERRY_META.ipNotice.detail)}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onOpenKvCacheLab}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-academic-900 text-white text-xs font-medium hover:bg-academic-700 transition-colors shrink-0 self-start sm:self-center"
-              >
-                <FlaskConical className="w-3.5 h-3.5" />
-                <span>{lang === 'zh' ? '開啟互動模擬器' : 'Launch Simulator'}</span>
-              </button>
             </div>
           </div>
         )}
@@ -293,8 +271,8 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-ink">
                   {lang === 'zh'
-                    ? 'Trivy & Bandit 資安健檢修復對照（v1.11 開發版 · 兩階段強化）'
-                    : 'Trivy & Bandit Remediation Summary (v1.11 dev · 2-Phase Hardening)'}
+                    ? `Trivy & Bandit 資安健檢修復對照（${SHERRY_META.latestVersion} · 兩階段強化）`
+                    : `Trivy & Bandit Remediation Summary (${SHERRY_META.latestVersion} · 2-Phase Hardening)`}
                 </h3>
                 <span className="font-mono text-[11px] text-slate-500">2026-11-27</span>
               </div>
@@ -313,7 +291,7 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
                         {lang === 'zh' ? '強化後' : 'After'}
                       </th>
                       <th className="py-2.5 px-3 font-semibold">
-                        {lang === 'zh' ? '實質處置與重構說明' : 'Remediation & Structural Hardening'}
+                        {lang === 'zh' ? '治理與防護摘要' : 'Governance & Hardening Summary'}
                       </th>
                     </tr>
                   </thead>
@@ -396,15 +374,15 @@ export const SherryShowcase: React.FC<SherryShowcaseProps> = ({ onOpenKvCacheLab
           </div>
         )}
 
-        {/* Footer Tech Stack */}
+        {/* Footer Capability Tags */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-100">
           <div className="flex flex-wrap gap-1.5">
-            {SHERRY_META.techStack.map((tech) => (
+            {SHERRY_META.capabilityTags.map((tag) => (
               <span
-                key={tech}
+                key={tag}
                 className="px-2 py-0.5 rounded bg-stone-100 text-slate-600 font-mono text-[11px]"
               >
-                {tech}
+                {tag}
               </span>
             ))}
           </div>

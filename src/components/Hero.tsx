@@ -237,9 +237,9 @@ export const Hero: React.FC<HeroProps> = ({ vimOverrides = {}, onResetVimOverrid
             </div>
 
             <div className="p-3 rounded-lg bg-stone-50 border border-stone-100">
-              <div className="font-serif text-2xl font-semibold text-academic-900">v1.10</div>
+              <div className="font-serif text-2xl font-semibold text-academic-900">v1.11</div>
               <div className="text-xs text-slate-600 mt-0.5">
-                {lang === 'zh' ? 'Sherry AI Agent 平台' : 'Sherry AI Platform'}
+                {lang === 'zh' ? 'Sherry AI 伴侶平台' : 'Sherry AI Platform'}
               </div>
             </div>
           </div>
